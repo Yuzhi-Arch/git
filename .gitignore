@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.pyo
+
+logs/
+*.log
+
+*.db
+*.sqlite
+*.sqlite3
+
+node_modules/
+dist/
+build/
+.env
+.venv/
+venv/

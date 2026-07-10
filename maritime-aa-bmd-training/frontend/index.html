@@ -1,0 +1,160 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>海上防空反导想定评估与 QA 训练系统</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">训</div>
+        <div>
+          <h1>想定评估训练系统</h1>
+          <p>教学训练 / QA / 评估</p>
+        </div>
+      </div>
+      <nav>
+        <button class="nav active" data-page="dashboard">首页驾驶舱</button>
+        <button class="nav" data-page="knowledge">知识库学习</button>
+        <button class="nav" data-page="qa">QA 问答</button>
+        <button class="nav" data-page="scenarios">想定中心</button>
+        <button class="nav" data-page="exams">题库考试</button>
+        <button class="nav" data-page="analytics">成绩统计</button>
+        <button class="nav admin-only" data-page="admin">后台管理</button>
+      </nav>
+      <div class="safe-note">仅用于虚构教学训练，不提供真实作战方案。</div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2 id="page-title">首页驾驶舱</h2>
+          <span id="subtitle">登录后查看训练态势和学习进度</span>
+        </div>
+        <div class="login-box">
+          <select id="quick-user">
+            <option value="student">student / student123</option>
+            <option value="teacher">teacher / teacher123</option>
+            <option value="admin">admin / admin123</option>
+          </select>
+          <button id="login-btn">登录</button>
+          <button id="logout-btn" class="ghost">退出</button>
+        </div>
+      </header>
+
+      <section id="status" class="status">本网站为本地静态演示版，已内置训练数据和全部业务流程。</section>
+
+      <section id="dashboard" class="page active">
+        <div class="grid metrics" id="metrics"></div>
+        <div class="panel">
+          <h3>最近评估成绩</h3>
+          <div id="score-list" class="score-list"></div>
+        </div>
+      </section>
+
+      <section id="knowledge" class="page">
+        <div class="knowledge-layout">
+          <div class="panel">
+            <h3>知识分类</h3>
+            <div id="knowledge-categories" class="category-list"></div>
+          </div>
+          <div>
+            <div class="toolbar">
+              <input id="knowledge-q" placeholder="搜索知识库" />
+              <select id="knowledge-category">
+                <option value="">全部分类</option>
+              </select>
+              <button id="search-knowledge">搜索</button>
+            </div>
+            <div id="knowledge-list" class="list"></div>
+          </div>
+          <div class="panel">
+            <h3>文档详情</h3>
+            <div id="knowledge-detail" class="detail empty">请选择知识文档</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="qa" class="page">
+        <div class="qa-layout">
+          <div class="panel">
+            <h3>训练问答</h3>
+            <textarea id="qa-question" placeholder="输入训练问题，例如：如何进行想定复盘？"></textarea>
+            <button id="ask-btn">提交问题</button>
+            <div id="qa-stats" class="stats-block"></div>
+          </div>
+          <div class="panel">
+            <h3>回答</h3>
+            <div id="qa-answer" class="answer empty">等待提问</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="scenarios" class="page">
+        <div class="scenario-layout">
+          <div class="panel scenario-list">
+            <h3>想定列表</h3>
+            <div id="scenario-list" class="list"></div>
+          </div>
+          <div class="panel situation">
+            <h3>抽象海域态势</h3>
+            <div id="situation-map" class="situation-map"></div>
+            <div id="scenario-detail" class="detail empty">请选择想定</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="exams" class="page">
+        <div class="exam-layout">
+          <div class="panel">
+            <h3>试卷列表</h3>
+            <div id="exam-list" class="list"></div>
+          </div>
+          <div class="panel">
+            <h3>在线答题</h3>
+            <div id="exam-detail" class="detail empty">请选择试卷</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="analytics" class="page">
+        <div class="panel">
+          <h3>成绩统计</h3>
+          <div id="analytics-content"></div>
+        </div>
+      </section>
+
+      <section id="admin" class="page">
+        <div class="admin-layout">
+          <div class="panel">
+            <h3>用户管理</h3>
+            <div id="admin-users" class="list"></div>
+          </div>
+          <div class="panel">
+            <h3>操作日志</h3>
+            <div id="admin-logs" class="list"></div>
+          </div>
+          <div class="panel">
+            <h3>数据导出</h3>
+            <select id="export-table">
+              <option value="users">用户</option>
+              <option value="scenarios">想定</option>
+              <option value="evaluation_records">评估记录</option>
+              <option value="exam_records">考试记录</option>
+              <option value="operation_logs">操作日志</option>
+            </select>
+            <button id="export-btn">生成 CSV</button>
+            <pre id="export-preview" class="export-preview"></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
+
+
+
